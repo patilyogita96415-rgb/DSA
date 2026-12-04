@@ -1,0 +1,54 @@
+#include <iostream>
+using namespace std;
+
+#define SIZE 5
+
+int q[SIZE];
+int front = -1, rear = -1;
+
+void enqueue(int x)
+{
+    if (rear == SIZE - 1)
+    {
+        cout << "Queue Overflow\n";
+        return;
+    }
+
+    if (front == -1)
+        front = 0;
+
+    q[++rear] = x;
+}
+
+void dequeue()
+{
+    if (front == -1 || front > rear)
+    {
+        cout << "Queue Underflow\n";
+        return;
+    }
+
+    cout << "Deleted: " << q[front] << endl;
+    front++;
+}
+
+void peek()
+{
+    if (front == -1 || front > rear)
+        cout << "Queue is Empty\n";
+    else
+        cout << "Front: " << q[front] << endl;
+}
+
+int main()
+{
+    enqueue(10);
+    enqueue(20);
+    enqueue(30);
+
+    peek();
+    dequeue();
+    peek();
+
+    return 0;
+}
